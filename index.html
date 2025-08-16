@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon OS | The Future of Operating Systems</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --accent: #8b5cf6;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 80px 0 120px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: -60px;
+        }
+        
+        .logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .tagline {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .card-text {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .feature-section {
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 60px;
+            color: var(--dark);
+        }
+        
+        .about-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .creator-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .creator-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid var(--primary-light);
+        }
+        
+        .creator-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .creator-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .creator-bio {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-link:hover {
+            opacity: 1;
+        }
+        
+        .copyright {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+        
+        .terminal-window {
+            background-color: var(--dark);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .terminal-header {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        
+        .btn-red { background-color: #ff5f56; }
+        .btn-yellow { background-color: #ffbd2e; }
+        .btn-green { background-color: #27c93f; }
+        
+        .terminal-title {
+            text-align: center;
+            flex-grow: 1;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        .terminal-body {
+            color: #e2e8f0;
+        }
+        
+        .prompt { color: var(--secondary); }
+        .command { color: #fbbf24; }
+        .output { margin-left: 10px; }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 0 100px;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 200px;
+            }
+            
+            .btn-secondary {
+                margin-left: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Simon OS</div>
+            <p class="tagline">A revolutionary operating system created by 12-year-old programming prodigy Simon</p>
+            <div>
+                <a href="#download" class="btn">Download Now</a>
+                <a href="#features" class="btn btn-secondary">Explore Features</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section id="features" class="feature-section">
+            <h2 class="section-title">Why Choose Simon OS</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3 class="card-title">Lightning Fast</h3>
+                    <p class="card-text">Optimized kernel delivers unparalleled performance even on older hardware.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎮</div>
+                    <h3 class="card-title">Built-in Games</h3>
+                    <p class="card-text">Enjoy Snake, 2D Plane, and Casino games right in your terminal.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3 class="card-title">Developer Friendly</h3>
+                    <p class="card-text">Created by a developer, for developers. Full toolchain included.</p>
+                </div>
+            </div>
+            
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-btn btn-red"></div>
+                    <div class="terminal-btn btn-yellow"></div>
+                    <div class="terminal-btn btn-green"></div>
+                    <div class="terminal-title">simonshell</div>
+                </div>
+                <div class="terminal-body">
+                    <div><span class="prompt">simon@os:~$</span> <span class="command">neofetch</span></div>
+                    <div class="output">
+                        Simon OS x64 (Premium Edition)<br>
+                        Kernel: 1.90.0-liatd<br>
+                        Shell: simonshell 3.0<br>
+                        Terminal: SimonTerm<br>
+                        CPU: Intel i9-13900K (24) @ 5.80GHz<br>
+                        Memory: 32GB DDR5
+                    </div>
+                    <div><span class="prompt">simon@os:~$</span> <span class="command">_</span></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="download" class="about-section">
+            <div class="creator-card">
+                <h2 class="section-title">Meet the Creator</h2>
+                <img src="Simon.HEIC" alt="Simon" class="creator-image">
+                <h3 class="creator-name">Simon</h3>
+                <p class="creator-title">12-year-old Software Developer</p>
+                <p class="creator-bio">
+                    I created Simon OS as a passion project to learn about operating system development. 
+                    What started as a simple experiment has grown into a full-featured OS that I'm proud to share with the world.
+                </p>
+                <a href="https://www.mycompiler.io/view/Kk5pK5sLOMy" class="btn" style="background-color: var(--primary); color: white;">Download Simon OS</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="logo">Simon OS</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">GitHub</a>
+                <a href="#" class="footer-link">Support</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+            <p class="copyright">© 2023 Simon OS. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
